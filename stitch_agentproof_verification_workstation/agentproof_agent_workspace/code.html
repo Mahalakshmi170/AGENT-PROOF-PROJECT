@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentProof — Agent Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#EAE8E0',
+        'on-warm-ivory': '#252A2F',
+        'soft-porcelain': '#F5F3EC',
+        'on-soft-porcelain': '#252A2F',
+        'industrial-graphite': '#20252B',
+        'on-industrial-graphite': '#E8EBE5',
+        'secondary-surface': '#343B42',
+        'on-secondary-surface': '#E8EBE5',
+        'deep-panel': '#292F36',
+        'on-deep-panel': '#E8EBE5',
+        'code-editor': '#181D22',
+        'on-code-editor': '#E8EBE5',
+        'muted-sage': '#8FA895',
+        'on-muted-sage': '#1B1C17',
+        'dark-sage': '#627D68',
+        'on-dark-sage': '#FFFFFF',
+        'clay-sage': '#334C3A',
+        'on-clay-sage': '#E8EBE5',
+        'clay-sage-elevated': '#4A6451',
+        'on-clay-sage-elevated': '#FFFFFF',
+        'sage-soft': '#DAF8DF',
+        'on-sage-soft': '#1D3625',
+        'antique-amber': '#C99B65',
+        'on-antique-amber': '#252A2F',
+        'amber-soft': '#FFEEDE',
+        'on-amber-soft': '#472A00',
+        'muted-terracotta': '#B96F69',
+        'on-muted-terracotta': '#1B1C17',
+        'terracotta-soft': '#FFEDEB',
+        'on-terracotta-soft': '#551F1C',
+        'steel-blue': '#829CAC',
+        'on-steel-blue': '#1B1C17',
+        'steel-soft': '#E2F3FF',
+        'on-steel-soft': '#193341',
+        'primary-text': '#252A2F',
+        'secondary-text': '#5A605A',
+        'muted-label': '#747B7C',
+        'light-text': '#E8EBE5',
+        'card-border': '#D2D0C7',
+        'card-shadow': '#B9B6AC',
+        'highlight': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'surface-enter': '280ms',
+        'shimmer-sweep': '2000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+        'shimmer-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'shimmer-sweep': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .card-bevel {
+      box-shadow: 0 12px 24px rgba(32,37,43,0.08), inset 4px 4px 8px rgba(255,255,255,0.88), inset -4px -5px 10px rgba(185,182,172,0.35);
+    }
+    .btn-bevel-primary {
+      box-shadow: 0 6px 14px rgba(51,76,58,0.24), inset 2px 2px 5px rgba(255,255,255,0.30), inset -2px -3px 6px rgba(15,28,19,0.32);
+    }
+    .btn-bevel-primary:active {
+      box-shadow: inset 3px 3px 6px rgba(15,28,19,0.38), inset -2px -2px 4px rgba(255,255,255,0.18);
+      transform: translateY(1px);
+    }
+    .btn-bevel-secondary {
+      box-shadow: 0 6px 12px rgba(32,37,43,0.07), inset 2px 2px 5px rgba(255,255,255,0.90), inset -2px -3px 6px rgba(185,182,172,0.35);
+    }
+    .btn-bevel-secondary:active {
+      box-shadow: inset 3px 3px 6px rgba(185,182,172,0.45), inset -2px -2px 4px rgba(255,255,255,0.70);
+      transform: translateY(1px);
+    }
+    .arrow-btn:hover .arrow-glyph, .arrow-btn:focus-visible .arrow-glyph {
+      transform: translateX(3px);
+      filter: drop-shadow(0 0 6px rgba(98,125,104,0.28));
+    }
+    .conflict-card-shift {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(185,111,105,0.18), inset 4px 4px 8px rgba(255,255,255,0.90), inset -4px -5px 10px rgba(185,111,105,0.22);
+    }
+    .dash-flow {
+      stroke-dasharray: 6 5;
+      animation: dashMove 1.4s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -22; }
+    }
+    .clay-sage-panel {
+      box-shadow: 0 14px 28px rgba(32,37,43,0.22), inset 4px 4px 10px rgba(255,255,255,0.20), inset -5px -6px 12px rgba(15,28,19,0.45);
+    }
+    .clay-sage-pill {
+      box-shadow: 0 4px 10px rgba(15,28,19,0.25), inset 2px 2px 5px rgba(255,255,255,0.22), inset -2px -3px 6px rgba(15,28,19,0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arrow-btn:hover .arrow-glyph, .btn-bevel-primary:active, .btn-bevel-secondary:active, .conflict-card-shift { transform: none; }
+      .dash-flow { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-on-warm-ivory font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile/Tablet Top Bar -->
+    <header class="lg:hidden clay-sage-panel bg-clay-sage text-on-clay-sage px-gutter-md py-gutter-sm flex items-center justify-between border-b border-clay-sage-elevated">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md clay-sage-pill bg-muted-sage text-on-muted-sage flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+        </div>
+        <span class="font-headline text-headline-md text-light-text">AgentProof</span>
+      </div>
+      <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md clay-sage-pill bg-clay-sage-elevated text-on-clay-sage-elevated border border-muted-sage">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Claymorphic Dark Sage Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-[1024px] clay-sage-panel bg-clay-sage text-on-clay-sage lg:m-gutter-sm lg:rounded-lg flex-col justify-between border border-clay-sage-elevated" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-clay-sage-elevated">
+          <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+            <div class="w-9 h-9 rounded-md clay-sage-pill bg-muted-sage text-on-muted-sage flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <span class="font-headline text-headline-md text-light-text block">AgentProof</span>
+              <span class="font-mono text-mono-sm text-sage-soft block">v2.4.1</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-text opacity-90">Every AI decision needs proof.</p>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg">Dashboard</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../agent-workspace/AgentWorkspace.html" aria-current="page" class="arrow-btn clay-sage-pill flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-clay-sage-elevated text-on-clay-sage-elevated border border-muted-sage">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-sage-soft" aria-hidden="true">hub</span>
+              <span class="font-label text-label-lg">Agent Workspace</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../decision-ledger/DecisionLedger.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg">Decision Ledger</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="../verification-center/VerificationCenter.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">policy</span>
+              <span class="font-label text-label-lg">Verification Center</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../audit-history/AuditHistory.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">history</span>
+              <span class="font-label text-label-lg">Audit History</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-clay-sage-elevated">
+        <div class="p-gutter-sm rounded-md clay-sage-pill bg-clay-sage-elevated border border-muted-sage">
+          <span class="font-label text-label-sm uppercase text-sage-soft block mb-gutter-xs">Active Repository</span>
+          <span class="font-mono text-mono-sm text-light-text block">core-api-service</span>
+          <span class="font-body text-body-sm text-on-clay-sage-elevated">SQLite Ledger • Synced</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md pb-gutter-md border-b border-card-border">
+        <div>
+          <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Multi-Agent Synthesis • DEC-014</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-primary-text">AI Agent Workspace</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="run-sequence-btn" type="button" class="btn-bevel-primary inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-dark-sage text-on-dark-sage border border-dark-sage font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_circle</span>
+            <span>Re-run Sequential Agents</span>
+          </button>
+          <a href="../decision-ledger/DecisionLedger.html" class="arrow-btn btn-bevel-secondary inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-soft-porcelain text-on-soft-porcelain border border-card-border font-label text-label-lg">
+            <span>Open Decision Ledger</span>
+            <span class="material-symbols-outlined arrow-glyph text-body-md text-dark-sage transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Three Specialized Agent Panels -->
+      <section aria-label="Agent Recommendations" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Planner Agent -->
+        <article id="agent-planner" class="card-bevel bg-soft-porcelain text-on-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary-text block">Role 01 • Architecture</span>
+                <h2 class="font-headline text-headline-md text-primary-text">Planner Agent</h2>
+              </div>
+              <span data-status-pill class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-sage-soft text-on-sage-soft border border-muted-sage font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-dark-sage" aria-hidden="true"></span>
+                <span>Done</span>
+              </span>
+            </header>
+
+            <div class="p-gutter-md rounded-sm bg-warm-ivory border border-card-border">
+              <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Recommendation</span>
+              <span class="font-mono text-mono-md text-primary-text block">PostgreSQL 16</span>
+            </div>
+
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Supporting Reasoning</span>
+              <p class="font-body text-body-sm text-primary-text">Enforces strict ACID transactions across audit trails and relational foreign keys between decisions, approvals, and evidence records.</p>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-card-border flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-sage-soft">
+              <span class="material-symbols-outlined text-body-sm text-dark-sage" aria-hidden="true">check_circle</span>
+              <span>Agrees with Approved</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary-text tabular-nums">14:10:12 UTC</span>
+          </footer>
+        </article>
+
+        <!-- Researcher Agent -->
+        <article id="agent-researcher" class="card-bevel bg-soft-porcelain text-on-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-secondary-text block">Role 02 • Evaluation</span>
+                <h2 class="font-headline text-headline-md text-primary-text">Researcher Agent</h2>
+              </div>
+              <span data-status-pill class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-steel-soft text-on-steel-soft border border-steel-blue font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-steel-blue" aria-hidden="true"></span>
+                <span>Done</span>
+              </span>
+            </header>
+
+            <div class="p-gutter-md rounded-sm bg-warm-ivory border border-card-border">
+              <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Recommendation</span>
+              <span class="font-mono text-mono-md text-primary-text block">PostgreSQL 16</span>
+            </div>
+
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Supporting Reasoning</span>
+              <p class="font-body text-body-sm text-primary-text">Supports JSONB indexing for configuration snapshots while preserving deterministic query semantics and mature backup tooling.</p>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-card-border flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-sage-soft">
+              <span class="material-symbols-outlined text-body-sm text-dark-sage" aria-hidden="true">check_circle</span>
+              <span>Supports Planner</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary-text tabular-nums">14:10:45 UTC</span>
+          </footer>
+        </article>
+
+        <!-- Developer Agent (Conflict Reveal) -->
+        <article id="agent-developer" class="conflict-card-shift bg-soft-porcelain text-on-soft-porcelain border-2 border-muted-terracotta rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm uppercase text-on-terracotta-soft block">Role 03 • Implementation</span>
+                <h2 class="font-headline text-headline-md text-primary-text">Developer Agent</h2>
+              </div>
+              <span data-status-pill class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-terracotta-soft text-on-terracotta-soft border border-muted-terracotta font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">warning</span>
+                <span>Conflict</span>
+              </span>
+            </header>
+
+            <div class="p-gutter-md rounded-sm bg-terracotta-soft border border-muted-terracotta">
+              <span class="font-label text-label-sm uppercase text-on-terracotta-soft block mb-gutter-xs">Recommendation</span>
+              <span class="font-mono text-mono-md text-on-terracotta-soft block">MongoDB 7.0</span>
+            </div>
+
+            <div>
+              <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Supporting Reasoning</span>
+              <p class="font-body text-body-sm text-primary-text">Suggested schema-less document storage for rapid ingestion of nested agent payloads, contradicting relational ledger constraints.</p>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-card-border flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-terracotta-soft">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error</span>
+              <span>Contradicts Approval</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary-text tabular-nums">14:11:03 UTC</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Signature Interaction: Decision Connection Graph -->
+      <section aria-label="Decision Connection" class="card-bevel bg-soft-porcelain text-on-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary-text">Decision Connection Topology</h2>
+            <p class="font-body text-body-sm text-secondary-text">Solid sage lines indicate agreement with the human-approved decision; dashed terracotta indicates conflict.</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sage-soft text-on-sage-soft border border-muted-sage font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span>Human Approved: PostgreSQL 16</span>
+          </span>
+        </header>
+
+        <!-- SVG Connection Diagram -->
+        <div class="w-full bg-warm-ivory border border-card-border rounded p-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-center">
+            <div class="card-bevel p-gutter-sm rounded-sm bg-soft-porcelain border border-muted-sage flex items-center justify-between">
+              <span class="font-label text-label-lg text-primary-text">Planner</span>
+              <span class="font-mono text-mono-sm text-on-sage-soft bg-sage-soft px-gutter-xs py-0.5 rounded-xs">PostgreSQL</span>
+            </div>
+            <div class="card-bevel p-gutter-sm rounded-sm bg-soft-porcelain border border-steel-blue flex items-center justify-between">
+              <span class="font-label text-label-lg text-primary-text">Researcher</span>
+              <span class="font-mono text-mono-sm text-on-sage-soft bg-sage-soft px-gutter-xs py-0.5 rounded-xs">PostgreSQL</span>
+            </div>
+            <div class="card-bevel p-gutter-sm rounded-sm bg-terracotta-soft border border-muted-terracotta flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-terracotta-soft">Developer</span>
+              <span class="font-mono text-mono-sm text-on-terracotta-soft bg-soft-porcelain px-gutter-xs py-0.5 rounded-xs">MongoDB</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 900 96" class="w-full h-24 my-gutter-xs hidden md:block" aria-hidden="true">
+            <!-- Planner (solid sage) -->
+            <path d="M 150 4 C 150 48, 450 48, 450 92" fill="none" stroke="#627D68" stroke-width="2.5"></path>
+            <!-- Researcher (solid sage) -->
+            <path d="M 450 4 L 450 92" fill="none" stroke="#627D68" stroke-width="2.5"></path>
+            <!-- Developer (dashed terracotta conflict) -->
+            <path d="M 750 4 C 750 48, 450 48, 450 92" fill="none" stroke="#B96F69" stroke-width="2.5" class="dash-flow"></path>
+            <circle cx="450" cy="90" r="5" fill="#627D68"></circle>
+          </svg>
+
+          <div class="max-w-md mx-auto p-gutter-md rounded-md clay-sage-panel bg-clay-sage text-on-clay-sage border border-clay-sage-elevated flex items-center justify-between gap-gutter-md mt-gutter-sm md:mt-0">
+            <div>
+              <span class="font-label text-label-sm uppercase text-sage-soft block">Approved Decision • DEC-014</span>
+              <span class="font-headline text-headline-md text-light-text">PostgreSQL 16 (Primary Store)</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sage-soft text-on-sage-soft font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span>Locked</span>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+      const runBtn = document.getElementById('run-sequence-btn');
+      if (runBtn) {
+        runBtn.addEventListener('click', () => {
+          const agents = [
+            { id: 'agent-planner', finalLabel: 'Done' },
+            { id: 'agent-researcher', finalLabel: 'Done' },
+            { id: 'agent-developer', finalLabel: 'Conflict' }
+          ];
+          agents.forEach((a) => {
+            const pill = document.querySelector('#' + a.id + ' [data-status-pill] span:last-child');
+            if (pill) pill.textContent = 'Idle';
+          });
+          agents.forEach((a, idx) => {
+            setTimeout(() => {
+              const pill = document.querySelector('#' + a.id + ' [data-status-pill] span:last-child');
+              if (pill) pill.textContent = 'Thinking...';
+              setTimeout(() => {
+                if (pill) pill.textContent = a.finalLabel;
+              }, 450);
+            }, idx * 550);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

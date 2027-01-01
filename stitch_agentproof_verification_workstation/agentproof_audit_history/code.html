@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentProof — Audit History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#EAE8E0',
+        'on-warm-ivory': '#252A2F',
+        'soft-porcelain': '#F5F3EC',
+        'on-soft-porcelain': '#252A2F',
+        'industrial-graphite': '#20252B',
+        'on-industrial-graphite': '#E8EBE5',
+        'secondary-surface': '#343B42',
+        'on-secondary-surface': '#E8EBE5',
+        'deep-panel': '#292F36',
+        'on-deep-panel': '#E8EBE5',
+        'code-editor': '#181D22',
+        'on-code-editor': '#E8EBE5',
+        'muted-sage': '#8FA895',
+        'on-muted-sage': '#1B1C17',
+        'dark-sage': '#627D68',
+        'on-dark-sage': '#FFFFFF',
+        'clay-sage': '#334C3A',
+        'on-clay-sage': '#E8EBE5',
+        'clay-sage-elevated': '#4A6451',
+        'on-clay-sage-elevated': '#FFFFFF',
+        'sage-soft': '#DAF8DF',
+        'on-sage-soft': '#1D3625',
+        'antique-amber': '#C99B65',
+        'on-antique-amber': '#252A2F',
+        'amber-soft': '#FFEEDE',
+        'on-amber-soft': '#472A00',
+        'muted-terracotta': '#B96F69',
+        'on-muted-terracotta': '#1B1C17',
+        'terracotta-soft': '#FFEDEB',
+        'on-terracotta-soft': '#551F1C',
+        'steel-blue': '#829CAC',
+        'on-steel-blue': '#1B1C17',
+        'steel-soft': '#E2F3FF',
+        'on-steel-soft': '#193341',
+        'primary-text': '#252A2F',
+        'secondary-text': '#5A605A',
+        'muted-label': '#747B7C',
+        'light-text': '#E8EBE5',
+        'card-border': '#D2D0C7',
+        'card-shadow': '#B9B6AC',
+        'highlight': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '200ms',
+        'surface-enter': '280ms',
+        'shimmer-sweep': '2000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+        'shimmer-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'shimmer-sweep': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .card-bevel {
+      box-shadow: 0 12px 24px rgba(32,37,43,0.08), inset 4px 4px 8px rgba(255,255,255,0.88), inset -4px -5px 10px rgba(185,182,172,0.35);
+    }
+    .arrow-btn:hover .arrow-glyph, .arrow-btn:focus-visible .arrow-glyph {
+      transform: translateX(3px);
+      filter: drop-shadow(0 0 6px rgba(98,125,104,0.28));
+    }
+    .clay-sage-panel {
+      box-shadow: 0 14px 28px rgba(32,37,43,0.22), inset 4px 4px 10px rgba(255,255,255,0.20), inset -5px -6px 12px rgba(15,28,19,0.45);
+    }
+    .clay-sage-pill {
+      box-shadow: 0 4px 10px rgba(15,28,19,0.25), inset 2px 2px 5px rgba(255,255,255,0.22), inset -2px -3px 6px rgba(15,28,19,0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arrow-btn:hover .arrow-glyph { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-warm-ivory text-on-warm-ivory font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile/Tablet Top Bar -->
+    <header class="lg:hidden clay-sage-panel bg-clay-sage text-on-clay-sage px-gutter-md py-gutter-sm flex items-center justify-between border-b border-clay-sage-elevated">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md clay-sage-pill bg-muted-sage text-on-muted-sage flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+        </div>
+        <span class="font-headline text-headline-md text-light-text">AgentProof</span>
+      </div>
+      <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md clay-sage-pill bg-clay-sage-elevated text-on-clay-sage-elevated border border-muted-sage">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Claymorphic Dark Sage Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-[1024px] clay-sage-panel bg-clay-sage text-on-clay-sage lg:m-gutter-sm lg:rounded-lg flex-col justify-between border border-clay-sage-elevated" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-clay-sage-elevated">
+          <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+            <div class="w-9 h-9 rounded-md clay-sage-pill bg-muted-sage text-on-muted-sage flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <span class="font-headline text-headline-md text-light-text block">AgentProof</span>
+              <span class="font-mono text-mono-sm text-sage-soft block">v2.4.1</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-text opacity-90">Every AI decision needs proof.</p>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg">Dashboard</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../agent-workspace/AgentWorkspace.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">hub</span>
+              <span class="font-label text-label-lg">Agent Workspace</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../decision-ledger/DecisionLedger.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg">Decision Ledger</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="../verification-center/VerificationCenter.html" class="arrow-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-text hover:bg-clay-sage-elevated transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-text" aria-hidden="true">policy</span>
+              <span class="font-label text-label-lg">Verification Center</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../audit-history/AuditHistory.html" aria-current="page" class="arrow-btn clay-sage-pill flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-clay-sage-elevated text-on-clay-sage-elevated border border-muted-sage">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-sage-soft" aria-hidden="true">history</span>
+              <span class="font-label text-label-lg">Audit History</span>
+            </span>
+            <span class="material-symbols-outlined arrow-glyph text-body-sm text-sage-soft transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-clay-sage-elevated">
+        <div class="p-gutter-sm rounded-md clay-sage-pill bg-clay-sage-elevated border border-muted-sage">
+          <span class="font-label text-label-sm uppercase text-sage-soft block mb-gutter-xs">Active Repository</span>
+          <span class="font-mono text-mono-sm text-light-text block">core-api-service</span>
+          <span class="font-body text-body-sm text-on-clay-sage-elevated">SQLite Ledger • Synced</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md pb-gutter-md border-b border-card-border">
+        <div>
+          <span class="font-label text-label-sm uppercase text-secondary-text block mb-gutter-xs">Immutable Event Chronology</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-headline-lg text-primary-text">Audit History</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter audit events">
+          <button type="button" data-audit-filter="all" class="audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-industrial-graphite text-light-text font-label text-label-sm">All Events (5)</button>
+          <button type="button" data-audit-filter="conflict" class="audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-warm-ivory text-primary-text border border-card-border font-label text-label-sm">Conflicts</button>
+          <button type="button" data-audit-filter="approval" class="audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-warm-ivory text-primary-text border border-card-border font-label text-label-sm">Approvals</button>
+          <button type="button" data-audit-filter="verification" class="audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-warm-ivory text-primary-text border border-card-border font-label text-label-sm">Verifications</button>
+        </div>
+      </header>
+
+      <!-- Connected Vertical Timeline -->
+      <section aria-label="Audit Timeline" class="relative pl-8 flex flex-col gap-gutter-md">
+        <div class="absolute left-3.5 top-3 bottom-3 w-0.5 bg-card-border" aria-hidden="true"></div>
+
+        <!-- Event 1: Resolution Recorded -->
+        <article data-event-type="verification" class="relative card-bevel bg-soft-porcelain border border-dark-sage rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="absolute -left-6 top-6 w-4 h-4 rounded-full bg-dark-sage border-2 border-warm-ivory" aria-hidden="true"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-sage-soft text-on-sage-soft border border-muted-sage font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">task_alt</span>
+                <span>Resolution Recorded</span>
+              </span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">DEC-014 • 2026-12-29 14:25:18 UTC</span>
+            </div>
+            <h2 class="font-headline text-title-sm text-primary-text">Remediation logged for config/database.json (Line 14)</h2>
+            <p class="font-body text-body-sm text-secondary-text">Developer updated <code class="font-mono text-mono-sm">$.database.engine</code> from <code class="font-mono text-mono-sm">mongodb</code> to <code class="font-mono text-mono-sm">postgresql</code>.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary-text shrink-0">Actor: J. Chen</span>
+        </article>
+
+        <!-- Event 2: Verification Mismatch -->
+        <article data-event-type="verification conflict" class="relative card-bevel bg-soft-porcelain border border-muted-terracotta rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="absolute -left-6 top-6 w-4 h-4 rounded-full bg-muted-terracotta border-2 border-warm-ivory" aria-hidden="true"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-terracotta-soft text-on-terracotta-soft border border-muted-terracotta font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">warning</span>
+                <span>Verification Mismatch</span>
+              </span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">DEC-014 • 2026-12-29 14:22:09 UTC</span>
+            </div>
+            <h2 class="font-headline text-title-sm text-primary-text">JSON configuration diverged from approved decision</h2>
+            <p class="font-body text-body-sm text-secondary-text">Expected <code class="font-mono text-mono-sm">postgresql</code>, found <code class="font-mono text-mono-sm">mongodb</code> in <code class="font-mono text-mono-sm">config/database.json</code>.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary-text shrink-0">Engine: Deterministic Parser</span>
+        </article>
+
+        <!-- Event 3: Human Approval -->
+        <article data-event-type="approval" class="relative card-bevel bg-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="absolute -left-6 top-6 w-4 h-4 rounded-full bg-muted-sage border-2 border-warm-ivory" aria-hidden="true"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-sage-soft text-on-sage-soft border border-muted-sage font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                <span>Human Approval</span>
+              </span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">DEC-014 • 2026-12-29 14:15:40 UTC</span>
+            </div>
+            <h2 class="font-headline text-title-sm text-primary-text">Approved PostgreSQL 16 as Primary Database Engine</h2>
+            <p class="font-body text-body-sm text-secondary-text">Overrode Developer Agent proposal (MongoDB 7.0) in favor of Planner and Researcher consensus.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary-text shrink-0">Actor: M. Vance</span>
+        </article>
+
+        <!-- Event 4: Conflict Detected -->
+        <article data-event-type="conflict" class="relative card-bevel bg-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="absolute -left-6 top-6 w-4 h-4 rounded-full bg-antique-amber border-2 border-warm-ivory" aria-hidden="true"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-amber-soft text-on-amber-soft border border-antique-amber font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error_outline</span>
+                <span>Conflict Detected</span>
+              </span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">DEC-014 • 2026-12-29 14:11:03 UTC</span>
+            </div>
+            <h2 class="font-headline text-title-sm text-primary-text">Developer Agent recommendation conflicts with Planner/Researcher</h2>
+            <p class="font-body text-body-sm text-secondary-text">MongoDB 7.0 flagged against PostgreSQL 16 recommendation.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary-text shrink-0">Actor: Conflict Engine</span>
+        </article>
+
+        <!-- Event 5: Initial Recommendations -->
+        <article data-event-type="recommendation" class="relative card-bevel bg-soft-porcelain border border-card-border rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <span class="absolute -left-6 top-6 w-4 h-4 rounded-full bg-steel-blue border-2 border-warm-ivory" aria-hidden="true"></span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-steel-soft text-on-steel-soft border border-steel-blue font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">smart_toy</span>
+                <span>Agent Recommendations</span>
+              </span>
+              <span class="font-mono text-mono-sm text-secondary-text tabular-nums">DEC-014 • 2026-12-29 14:10:12 UTC</span>
+            </div>
+            <h2 class="font-headline text-title-sm text-primary-text">Planner &amp; Researcher Agents recommended PostgreSQL 16</h2>
+            <p class="font-body text-body-sm text-secondary-text">Initial architecture evaluation completed for core-api-service.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-primary-text shrink-0">Actor: Multi-Agent Run</span>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+      const events = Array.from(document.querySelectorAll('[data-event-type]'));
+      document.querySelectorAll('.audit-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-audit-filter');
+          document.querySelectorAll('.audit-pill').forEach((p) => {
+            p.className = 'audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-warm-ivory text-primary-text border border-card-border font-label text-label-sm';
+          });
+          pill.className = 'audit-pill px-gutter-sm py-gutter-xs rounded-sm bg-industrial-graphite text-light-text font-label text-label-sm';
+          events.forEach((ev) => {
+            const types = ev.getAttribute('data-event-type') || '';
+            ev.hidden = !(filter === 'all' || types.includes(filter));
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
