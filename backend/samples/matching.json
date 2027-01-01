@@ -1,0 +1,5 @@
+{
+  "database": "PostgreSQL",
+  "backend": "FastAPI",
+  "frontend": "React"
+}
