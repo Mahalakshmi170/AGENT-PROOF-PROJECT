@@ -352,18 +352,12 @@ Known boundaries:
 - Add richer LLM provider configuration and per-agent prompts.
 - Add live application screenshots and a hosted demo deployment.
 
-## Team members
+## Team Members
 
-Git history currently has two commit authors. The table below maps verified repository evidence; member attributions that cannot be verified from Git are marked explicitly rather than guessed.
-
-| Member | Verified contribution | Evidence |
-| --- | --- | --- |
-| LAKSHYA PRIYA S | No commit-level contribution found in Git history. | — |
-| MAHALAKSHMI M | Backend API, SQLAlchemy models, audit/conflict services, agent runner, verification service, API tests, motion/QA README updates. | `f71b22b`, `d4ad139`, `a7ec80a`, `457fa62` |
-| JAYADURGA S | React/Vite frontend application, API client, mock fallback, workstation pages/components, exported design screens. | `956b0c5`, `abce0e6`, `b9228c7` |
-| KOWSALYA S | No commit-level contribution found in Git history. | — |
-
-If Lakshya Priya S or Kowsalya S owned tasks tracked outside Git, please update this section with their verified responsibilities.
+- LAKSHYA PRIYA S (Team Leader)
+- MAHALAKSHMI M
+- JAYADURGA S
+- KOWSALYA S
 
 ## Acknowledgements
 
