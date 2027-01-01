@@ -22,20 +22,26 @@ function unwrapStats(payload) {
   return payload;
 }
 
+function serializeRequirements(requirements) {
+  if (requirements === undefined || requirements === null) return requirements;
+  if (Array.isArray(requirements)) return requirements.join('\n');
+  return requirements;
+}
+
 export async function listProjects() {
   return withMockFallback(api.get('/projects').then(unwrapList), mock.mockListProjects);
 }
 
-export async function createProject({ name, description = '', requirements = [] }) {
-  return withMockFallback(api.post('/projects', { name, description, requirements }).then(unwrapProject), () => mock.mockCreateProject({ name, description, requirements }));
+export async function createProject({ name, description = '', requirements }) {
+  return withMockFallback(api.post('/projects', { name, description, requirements: serializeRequirements(requirements) }).then(unwrapProject), () => mock.mockCreateProject({ name, description, requirements }));
 }
 
 export async function getProject(projectId) {
   return withMockFallback(api.get(`/projects/${projectId}`).then(unwrapProject), () => mock.mockGetProject(projectId));
 }
 
-export async function updateProject(projectId, { name, description = '', requirements = [] }) {
-  return withMockFallback(api.patch(`/projects/${projectId}`, { name, description, requirements }).then(unwrapProject), () => mock.mockUpdateProject(projectId, { name, description, requirements }));
+export async function updateProject(projectId, { name, description = '', requirements }) {
+  return withMockFallback(api.patch(`/projects/${projectId}`, { name, description, requirements: serializeRequirements(requirements) }).then(unwrapProject), () => mock.mockUpdateProject(projectId, { name, description, requirements }));
 }
 
 export async function deleteProject(projectId) {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listRecommendations, runProjectAgents } from '../api';
 import { useProject } from '../components/ProjectContext';
+import { ConnectionLines, EvidenceScanner, StatusBadge } from '../components/motion';
 
 const AGENTS = [
   { key: 'planner', label: 'Planner' },
@@ -105,12 +106,11 @@ function statusMeta(status) {
 }
 
 function RecommendationItem({ item }) {
-  const status = statusMeta(item.status);
   return (
     <div className="recommendation-item">
       <div className="recommendation-item__top">
         <span className="recommendation-item__category">{item.category}</span>
-        <span className={`status-chip status-chip--${status.className}`}>{status.label}</span>
+        <StatusBadge status={item.status} />
       </div>
       <div className="recommendation-item__value">{formatValue(item.value)}</div>
       {item.reason ? <p className="recommendation-item__reason">{item.reason}</p> : null}
@@ -219,6 +219,8 @@ export function AgentWorkspacePage() {
     return groups;
   }, [recommendations]);
 
+  const activeAgents = useMemo(() => AGENTS.filter((agent) => running || agentGroups[agent.key].length > 0).map((agent) => agent.key), [agentGroups, running]);
+
   const modeText = String(runInfo?.mode || '').toLowerCase();
   const isDemoMode = modeText.includes('demo') || modeText.includes('mock') || modeText.includes('sample');
 
@@ -292,7 +294,10 @@ export function AgentWorkspacePage() {
           {isDemoMode ? <span className="demo-badge">Demo mode</span> : null}
           {conflicts.length ? <Link className="chip" to="/decisions">Review {conflicts.length} conflicts</Link> : null}
         </div>
+        <ConnectionLines activeAgents={activeAgents} />
       </div>
+
+      <EvidenceScanner active={running} label="Running agents" />
 
       {error ? (
         <div className="clay-card error-card">

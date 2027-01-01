@@ -6,6 +6,18 @@ function errorMessage(error, fallback) {
   return error?.message || fallback;
 }
 
+function detailText(value) {
+  if (value === undefined || value === null || value === '') return '';
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return String(value);
+    }
+  }
+  return String(value);
+}
+
 function normalizeEvent(item, index) {
   if (!item || typeof item !== 'object') return null;
   const id = item.id ?? item.event_id ?? `evt-${index}`;
@@ -15,7 +27,7 @@ function normalizeEvent(item, index) {
     id: String(id),
     actor: item.actor || item.user || 'Unknown',
     action: item.action || item.type || 'event',
-    details: item.details || item.message || item.description || '',
+    details: detailText(item.details ?? item.message ?? item.description ?? ''),
     created_at: item.created_at ?? item.createdAt ?? item.timestamp ?? null,
   };
 }

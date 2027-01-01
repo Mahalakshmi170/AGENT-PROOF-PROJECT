@@ -37,6 +37,12 @@ def fresh_db():
     yield
 
 
+@pytest.fixture(autouse=True)
+def _disable_llm(monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+
 @pytest.fixture
 def client():
     with TestClient(app) as test_client:

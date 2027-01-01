@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createDecision, listDecisions, listRecommendations, updateRecommendation } from '../api';
 import { useProject } from '../components/ProjectContext';
+import { StatusBadge } from '../components/motion';
 
 function errorMessage(error, fallback) {
   return error?.message || fallback;
@@ -38,8 +39,8 @@ function normalizeDecision(item, index) {
     id: String(id),
     category: item.category || 'general',
     approved_value: item.approved_value ?? item.value ?? item.approvedValue ?? '',
-    actor: item.actor || 'Unknown',
-    created_at: item.created_at ?? item.createdAt ?? null,
+    actor: item.actor || item.approved_by || 'Unknown',
+    created_at: item.created_at ?? item.approved_at ?? item.createdAt ?? null,
   };
 }
 
@@ -217,7 +218,6 @@ export function DecisionLedgerPage() {
   function approveRecommendation() {
     return runRecommendationAction(async (recommendation) => {
       await createDecision(projectId, { category: recommendation.category, approved_value: formatValue(recommendation.value) });
-      await updateRecommendation(recommendation.id, { status: 'approved', reason: 'Approved via Decision Ledger' });
     });
   }
 
@@ -232,7 +232,6 @@ export function DecisionLedgerPage() {
       const nextValue = changeValue.trim();
       if (!nextValue) throw new Error('Enter a new value before saving a change.');
       await createDecision(projectId, { category: recommendation.category, approved_value: nextValue });
-      await updateRecommendation(recommendation.id, { status: 'approved', reason: `Changed to ${nextValue}` });
     });
   }
 
@@ -367,7 +366,7 @@ export function DecisionLedgerPage() {
                       <span className="ledger-card__category">{item.category}</span>
                       <div className="ledger-card__value">{formatValue(item.value)}</div>
                     </div>
-                    <span className={`status-chip status-chip--${status.className}`}>{status.label}</span>
+                    <StatusBadge status={item.status} />
                   </div>
                   <div className="ledger-card__meta">
                     <span className="chip">{item.agent}</span>
@@ -393,7 +392,7 @@ export function DecisionLedgerPage() {
                 </div>
                 <div className="detail-row"><span className="detail-label">Category</span><span className="detail-value">{selected.category}</span></div>
                 <div className="detail-row"><span className="detail-label">Agent</span><span className="detail-value">{selected.agent}</span></div>
-                <div className="detail-row"><span className="detail-label">Status</span><span className="detail-value">{statusMeta(selected.status).label}</span></div>
+                <div className="detail-row"><span className="detail-label">Status</span><StatusBadge status={selected.status} /></div>
                 {selected.source ? <div className="detail-row"><span className="detail-label">Source</span><span className="detail-value">{selected.source}</span></div> : null}
                 {selected.reason ? <div className="detail-reason">{selected.reason}</div> : null}
                 <label className="detail-change">

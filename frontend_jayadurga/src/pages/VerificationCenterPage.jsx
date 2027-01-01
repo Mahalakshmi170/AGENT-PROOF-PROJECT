@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { listLatestVerification, updateFinding, uploadVerificationFiles } from '../api';
 import { useProject } from '../components/ProjectContext';
+import { EvidenceScanner, SlidePanel, SuccessSeal, TerminalLog } from '../components/motion';
 
 function errorMessage(error, fallback) {
   return error?.message || fallback;
@@ -53,12 +54,14 @@ function normalizeFinding(item, index) {
     result: item.result || 'unknown',
     status: item.status || 'open',
     resolution_note: item.resolution_note || item.resolutionNote || '',
+    filename: item.filename || item.file_name || item.name || '',
   };
 }
 
 function findingStatusMeta(status) {
   const normalized = String(status || 'open').toLowerCase();
-  if (['resolved', 'closed', 'verified', 'passed'].includes(normalized)) return { className: 'verified', label: 'Resolved' };
+  if (['passed', 'verified'].includes(normalized)) return { className: 'verified', label: 'Passed' };
+  if (['resolved', 'closed'].includes(normalized)) return { className: 'verified', label: 'Resolved' };
   if (['mismatch', 'failed', 'error', 'conflict'].includes(normalized)) return { className: 'conflict', label: 'Mismatch' };
   return { className: 'pending', label: 'Open' };
 }
@@ -90,6 +93,7 @@ export function VerificationCenterPage() {
   const [resolvingId, setResolvingId] = useState(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [logOpen, setLogOpen] = useState(false);
 
   const loadVerification = useCallback(async (silent = false) => {
     if (!projectId) {
@@ -128,7 +132,7 @@ export function VerificationCenterPage() {
     const map = {};
     (verification?.files || []).forEach((file) => {
       const id = file?.id ?? file?.file_id;
-      if (id !== undefined && id !== null) map[String(id)] = file.file_name || file.name || 'Uploaded file';
+      if (id !== undefined && id !== null) map[String(id)] = file.filename || file.file_name || file.name || 'Uploaded file';
     });
     return map;
   }, [verification]);
@@ -147,6 +151,20 @@ export function VerificationCenterPage() {
 
   const openFindings = findings.filter((finding) => !['resolved', 'closed', 'verified', 'passed'].includes(String(finding.status).toLowerCase())).length;
 
+  const logLines = useMemo(() => {
+    const log = verification?.log;
+    if (!log) return [];
+    const entries = Array.isArray(log) ? log : [log];
+    return entries.map((entry) => {
+      if (typeof entry === 'string') return entry;
+      const actor = entry?.actor ? `${entry.actor}: ` : '';
+      const action = entry?.action || 'event';
+      const files = Array.isArray(entry?.files) && entry.files.length ? ` files=${entry.files.join(', ')}` : '';
+      const summary = entry?.summary ? ` ${JSON.stringify(entry.summary)}` : '';
+      return `${actor}${action}${summary}${files}`;
+    });
+  }, [verification]);
+
   function handleFileChange(event) {
     setFiles(Array.from(event.target.files || []));
     setError('');
@@ -158,9 +176,9 @@ export function VerificationCenterPage() {
       setError('Choose at least one JSON config file.');
       return;
     }
-    const valid = files.every((file) => /\.(json|jsonl)$/i.test(file.name));
+    const valid = files.every((file) => /\.json$/i.test(file.name));
     if (!valid) {
-      setError('Upload JSON or JSONL config files only.');
+      setError('Upload JSON config files only.');
       return;
     }
     setUploading(true);
@@ -247,14 +265,14 @@ export function VerificationCenterPage() {
       <div className="clay-card upload-panel">
         <div>
           <h2 className="run-panel__title">Upload config files</h2>
-          <p className="run-panel__copy">Select one or more JSON/JSONL files to run verification against the active project's approved decisions.</p>
+          <p className="run-panel__copy">Select one or more JSON files to run verification against the active project's approved decisions.</p>
         </div>
         <div className="upload-row">
           <input
             ref={fileInputRef}
             className="filter-input upload-input"
             type="file"
-            accept=".json,.jsonl,application/json"
+            accept=".json,application/json"
             multiple
             onChange={handleFileChange}
           />
@@ -267,6 +285,7 @@ export function VerificationCenterPage() {
             {files.map((file) => <span className="chip" key={`${file.name}-${file.size}`}>{file.name}</span>)}
           </div>
         ) : null}
+        <EvidenceScanner active={uploading || loading} label={uploading ? 'Verifying uploads' : 'Loading verification'} />
       </div>
 
       {error ? (
@@ -289,9 +308,15 @@ export function VerificationCenterPage() {
             <div className={`summary-chip ${verification.outdated ? 'summary-chip--warn' : 'summary-chip--pass'}`}>{verification.outdated ? 'Outdated decisions' : 'Current decisions'}</div>
             <div className="summary-chip">Files {verification.files.length}</div>
             <div className="summary-chip">Open findings {openFindings}</div>
+            <SuccessSeal show={verification.passed} label="Verified" />
           </div>
 
-          {verification.log ? <div className="detail-reason">{verification.log}</div> : null}
+          {logLines.length ? (
+            <div className="verification-log">
+              <TerminalLog lines={logLines} title="Verification log" />
+              <button className="btn-press btn-secondary btn-small" type="button" onClick={() => setLogOpen(true)}>Open log panel</button>
+            </div>
+          ) : null}
           {verification.created_at ? <div className="timeline-time">Latest run {formatDate(verification.created_at)}</div> : null}
 
           {findings.length ? (
@@ -299,7 +324,7 @@ export function VerificationCenterPage() {
               {findings.map((finding) => {
                 const status = findingStatusMeta(finding.status);
                 const result = resultMeta(finding.result);
-                const fileName = fileNames[String(finding.file_id)] || finding.file_name || 'Unknown file';
+                const fileName = finding.filename || fileNames[String(finding.file_id)] || finding.file_name || 'Unknown file';
                 const isResolved = ['resolved', 'closed', 'verified', 'passed'].includes(String(finding.status).toLowerCase());
                 return (
                   <article className="clay-card finding-card" key={finding.id}>
@@ -358,6 +383,10 @@ export function VerificationCenterPage() {
           <p className="empty-state__copy">Upload JSON config files above to generate evidence-backed findings.</p>
         </div>
       ) : null}
+
+      <SlidePanel open={logOpen} onClose={() => setLogOpen(false)} title="Verification log">
+        <TerminalLog lines={logLines} title="Verification log" />
+      </SlidePanel>
     </section>
   );
 }

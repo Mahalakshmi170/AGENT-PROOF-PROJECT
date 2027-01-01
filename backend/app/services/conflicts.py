@@ -1,5 +1,20 @@
+_ALIASES = {
+    "postgres": "postgresql",
+    "pgsql": "postgresql",
+    "postgre sql": "postgresql",
+    "mongo": "mongodb",
+    "mongo db": "mongodb",
+    "fast api": "fastapi",
+    "fast-api": "fastapi",
+    "react js": "react",
+    "reactjs": "react",
+    "sqlite3": "sqlite",
+}
+
+
 def normalise(value: str) -> str:
-    return " ".join(str(value).strip().lower().split())
+    normalized = " ".join(str(value).strip().lower().split())
+    return _ALIASES.get(normalized, normalized)
 
 
 def find_conflicts(items) -> list[dict]:

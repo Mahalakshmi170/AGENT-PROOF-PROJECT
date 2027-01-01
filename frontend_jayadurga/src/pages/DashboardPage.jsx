@@ -4,6 +4,7 @@ import { createProject, deleteProject, getProjectStats, listProjects, updateProj
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ProjectFormModal } from '../components/ProjectFormModal';
 import { useProject } from '../components/ProjectContext';
+import { CountUp, ProgressFill } from '../components/motion';
 
 function toRequirementsArray(requirements) {
   if (Array.isArray(requirements)) {
@@ -98,9 +99,7 @@ function ProjectCard({ project, stats, isActive, onOpen, onEdit, onDelete }) {
         <div className="project-stat"><span className="project-stat__label">Open</span><span className="project-stat__value">{hasStats ? stats.openFindings : '—'}</span></div>
         <div className="project-stat"><span className="project-stat__label">Progress</span><span className="project-stat__value">{hasStats ? `${stats.progress}%` : '—'}</span></div>
       </div>
-      <div className="progress-track" aria-label={`${project.name} progress`}>
-        <div className="progress-fill" style={{ width: `${progress}%` }} />
-      </div>
+      <ProgressFill percent={progress} label={`${project.name} progress`} />
       <div className="project-card__meta">
         <span className="chip">Updated {formatDate(project.updated_at)}</span>
       </div>
@@ -269,11 +268,11 @@ export function DashboardPage() {
       {notice ? <div className="notice">{notice}</div> : null}
 
       <div className="stat-grid stagger">
-        <StatCard label="Projects" value={aggregateStats.projects} hint="Registered workspaces" loading={loading} />
-        <StatCard label="Decisions" value={aggregateStats.decisions} hint="Approved categories" loading={loading} />
-        <StatCard label="Conflicts" value={aggregateStats.conflicts} hint="Agent disagreements" loading={loading} />
-        <StatCard label="Open findings" value={aggregateStats.openFindings} hint="Verification issues" loading={loading} />
-        <StatCard label="Avg progress" value={`${aggregateStats.progress}%`} hint="Across loaded projects" loading={loading} />
+        <StatCard label="Projects" value={<CountUp value={aggregateStats.projects} />} hint="Registered workspaces" loading={loading} />
+        <StatCard label="Decisions" value={<CountUp value={aggregateStats.decisions} />} hint="Approved categories" loading={loading} />
+        <StatCard label="Conflicts" value={<CountUp value={aggregateStats.conflicts} />} hint="Agent disagreements" loading={loading} />
+        <StatCard label="Open findings" value={<CountUp value={aggregateStats.openFindings} />} hint="Verification issues" loading={loading} />
+        <StatCard label="Avg progress" value={<CountUp value={aggregateStats.progress} suffix="%" />} hint="Across loaded projects" loading={loading} />
       </div>
 
       {error ? (
