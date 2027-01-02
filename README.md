@@ -354,7 +354,7 @@ Known boundaries:
 
 ## Team Members
 
-- LAKSHYA PRIYA S (Team Leader)
+- LAKSHAYA PRIYA S (Team Leader)
 - MAHALAKSHMI M
 - JAYADURGA S
 - KOWSALYA S
