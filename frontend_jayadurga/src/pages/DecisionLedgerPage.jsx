@@ -38,7 +38,7 @@ function normalizeDecision(item, index) {
     id: String(id),
     category: item.category || 'general',
     approved_value: item.approved_value ?? item.value ?? item.approvedValue ?? '',
-    actor: item.actor || 'Unknown',
+    actor: item.actor || item.approved_by || 'Unknown',
     created_at: item.created_at ?? item.createdAt ?? null,
   };
 }
@@ -217,7 +217,6 @@ export function DecisionLedgerPage() {
   function approveRecommendation() {
     return runRecommendationAction(async (recommendation) => {
       await createDecision(projectId, { category: recommendation.category, approved_value: formatValue(recommendation.value) });
-      await updateRecommendation(recommendation.id, { status: 'approved', reason: 'Approved via Decision Ledger' });
     });
   }
 
@@ -232,7 +231,6 @@ export function DecisionLedgerPage() {
       const nextValue = changeValue.trim();
       if (!nextValue) throw new Error('Enter a new value before saving a change.');
       await createDecision(projectId, { category: recommendation.category, approved_value: nextValue });
-      await updateRecommendation(recommendation.id, { status: 'approved', reason: `Changed to ${nextValue}` });
     });
   }
 

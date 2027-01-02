@@ -23,7 +23,11 @@ def _load_env() -> None:
 
 _load_env()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./agentproof.db")
+DATABASE_URL = os.getenv("DATABASE_URL") or (
+    "sqlite:////tmp/agentproof.db"
+    if os.getenv("VERCEL") or os.getenv("VERCEL_ENV")
+    else "sqlite:///./agentproof.db"
+)
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args)

@@ -19,6 +19,28 @@ function formatDate(value) {
   return date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
+function formatLog(log) {
+  if (!log) return '';
+  if (typeof log === 'string') return log;
+  if (Array.isArray(log)) {
+    return log.map((entry) => {
+      if (typeof entry === 'string') return entry;
+      if (!entry || typeof entry !== 'object') return String(entry);
+      const action = entry.action || entry.type || 'event';
+      const actor = entry.actor ? ` by ${entry.actor}` : '';
+      return `${action}${actor}`;
+    }).filter(Boolean).join('; ');
+  }
+  if (typeof log === 'object') {
+    try {
+      return JSON.stringify(log);
+    } catch {
+      return String(log);
+    }
+  }
+  return String(log);
+}
+
 function normalizeVerification(payload) {
   if (!payload || typeof payload !== 'object') return null;
   if (payload.verification === null) return null;
@@ -30,7 +52,7 @@ function normalizeVerification(payload) {
     id: String(source.id ?? source.verification_id ?? ''),
     outdated: Boolean(source.outdated),
     passed: Boolean(source.passed),
-    log: source.log || '',
+    log: formatLog(source.log),
     created_at: source.created_at ?? source.createdAt ?? null,
     files: Array.isArray(source.files) ? source.files : [],
     findings: Array.isArray(source.findings) ? source.findings : [],

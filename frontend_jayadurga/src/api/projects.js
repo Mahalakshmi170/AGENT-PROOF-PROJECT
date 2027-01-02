@@ -26,8 +26,16 @@ export async function listProjects() {
   return withMockFallback(api.get('/projects').then(unwrapList), mock.mockListProjects);
 }
 
+function toRequirementsText(requirements) {
+  if (Array.isArray(requirements)) {
+    return requirements.map((item) => String(item || '').trim()).filter(Boolean).join('\n');
+  }
+  if (typeof requirements === 'string') return requirements;
+  return '';
+}
+
 export async function createProject({ name, description = '', requirements = [] }) {
-  return withMockFallback(api.post('/projects', { name, description, requirements }).then(unwrapProject), () => mock.mockCreateProject({ name, description, requirements }));
+  return withMockFallback(api.post('/projects', { name, description, requirements: toRequirementsText(requirements) }).then(unwrapProject), () => mock.mockCreateProject({ name, description, requirements }));
 }
 
 export async function getProject(projectId) {
@@ -35,7 +43,7 @@ export async function getProject(projectId) {
 }
 
 export async function updateProject(projectId, { name, description = '', requirements = [] }) {
-  return withMockFallback(api.patch(`/projects/${projectId}`, { name, description, requirements }).then(unwrapProject), () => mock.mockUpdateProject(projectId, { name, description, requirements }));
+  return withMockFallback(api.patch(`/projects/${projectId}`, { name, description, requirements: toRequirementsText(requirements) }).then(unwrapProject), () => mock.mockUpdateProject(projectId, { name, description, requirements }));
 }
 
 export async function deleteProject(projectId) {
